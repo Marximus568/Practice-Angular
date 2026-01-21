@@ -1,0 +1,18 @@
+<form [formGroup]="form" (ngSubmit)="submit()">
+  <label for="titulo">Título</label>
+  <input id="titulo" formControlName="titulo">
+
+  <div *ngIf="form.controls['titulo'].touched && form.controls['titulo'].invalid">
+    <small *ngIf="form.controls['titulo'].errors?.['required']">Título requerido.</small>
+    <small *ngIf="form.controls['titulo'].errors?.['minlength']">Mínimo 3 caracteres.</small>
+  </div>
+
+  <label for="descripcion">Descripción</label>
+  <textarea id="descripcion" formControlName="descripcion"></textarea>
+
+  <label>
+    <input type="checkbox" formControlName="completada"> Completada
+  </label>
+
+  <button type="submit" [disabled]="form.invalid">Guardar</button>
+</form>
